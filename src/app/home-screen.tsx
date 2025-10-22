@@ -3,6 +3,8 @@
 import { SocialButton } from "@/components/base/buttons/social-button";
 import { ButtonUtility } from "@/components/base/buttons/button-utility";
 import { useSession, signIn, signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
  
 export const SocialButtonGroupBrandDemo = () => {
     return (
@@ -36,6 +38,14 @@ export const AppStoreButtonDefaultDemo = () => {
 
 export const HomeScreen = () => {
     const { data: session, status } = useSession();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (status === "authenticated") {
+            router.push("/found-club");
+        }
+    }, [status, router]);
+
     return (
         <div className="flex h-dvh flex-col">
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-4 md:px-8">
