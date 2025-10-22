@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import { RouteProvider } from "@/providers/router-provider";
-import { Theme } from "@/providers/theme";
 import "@/styles/globals.css";
 import { cx } from "@/utils/cx";
+import { ClientProviders } from "@/providers/client-providers";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -28,10 +27,8 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className={cx(inter.variable, "bg-primary antialiased")}>
-                <RouteProvider>
-                    <Theme>{children}</Theme>
-                </RouteProvider>
+            <body className={cx(inter.variable, "bg-primary antialiased")}> 
+                <ClientProviders>{children}</ClientProviders>
             </body>
         </html>
     );

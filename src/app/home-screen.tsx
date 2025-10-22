@@ -1,17 +1,13 @@
 "use client";
 
-import { BookOpen01, Check, Copy01, Cube01, HelpCircle } from "@untitledui/icons";
-import { Button } from "@/components/base/buttons/button";
-import { ButtonUtility } from "@/components/base/buttons/button-utility";
-import { UntitledLogoMinimal } from "@/components/foundations/logo/untitledui-logo-minimal";
-import { useClipboard } from "@/hooks/use-clipboard";
-
 import { SocialButton } from "@/components/base/buttons/social-button";
+import { ButtonUtility } from "@/components/base/buttons/button-utility";
+import { useSession, signIn, signOut } from "next-auth/react";
  
 export const SocialButtonGroupBrandDemo = () => {
     return (
         <div className="flex w-90 flex-col gap-3">
-            <SocialButton social="google" theme="brand">
+            <SocialButton social="google" theme="brand" onClick={() => signIn("google") }>
                 Sign in with Google
             </SocialButton>
             <SocialButton social="facebook" theme="brand">
@@ -39,6 +35,7 @@ export const AppStoreButtonDefaultDemo = () => {
 
 
 export const HomeScreen = () => {
+    const { data: session, status } = useSession();
     return (
         <div className="flex h-dvh flex-col">
             <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-4 md:px-8">
@@ -71,6 +68,22 @@ export const HomeScreen = () => {
                 <div className="relative mt-6 flex h-10 items-center rounded-lg border border-secondary bg-secondary">
                     <AppStoreButtonDefaultDemo />
                 </div>
+
+                {status !== "loading" && (
+                    <div className="mt-6 flex items-center gap-3">
+                        {session?.user ? (
+                            <>
+                                {session.user.image && (
+                                    <img src={session.user.image} alt="avatar" className="h-8 w-8 rounded-full" />
+                                )}
+                                <span className="text-sm text-secondary">Signed in as {session.user.name ?? "Google user"}</span>
+                                <ButtonUtility onClick={() => signOut()}>Sign out</ButtonUtility>
+                            </>
+                        ) : (
+                            <span className="text-sm text-tertiary">You are not signed in</span>
+                        )}
+                    </div>
+                )}
 
                 <div className="mt-6 flex items-center gap-3">
                     <SocialButtonGroupBrandDemo />

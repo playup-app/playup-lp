@@ -6,7 +6,8 @@ This document describes the features currently available in the PlayUp project a
 
 - Landing Page (Home) with the "PlayUp" brand.
 - Store buttons (Google Play, App Store, Galaxy Store) — ready-to-use, responsive components.
-- Social button group (Google, Facebook, Apple) — a visual demo of login options.
+- Google sign-in via OAuth 2.0 (Auth.js/NextAuth) wired to the Google button on the Home screen.
+- Social button group (Facebook, Apple) — visual demo of other login options.
 - Light/dark theming with next-themes and `light-mode`/`dark-mode` classes.
 - Architecture based on Next.js 15 App Router.
 - Untitled UI React component library (accessible by default with React Aria).
