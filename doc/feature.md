@@ -9,6 +9,7 @@ This document describes the features currently available in the PlayUp project a
 - Google sign-in via OAuth 2.0 (Auth.js/NextAuth) wired to the Google button on the Home screen.
 - Auto-navigation to the Found Club page after login; Found Club form to submit club name and players (name + phone) to POST /api/clubs.
 - Club logo selection (optional) using Untitled UI Select component; chosen logo is sent to the API and echoed back.
+- Custom 404 page (not-found) styled like Untitled UI documentation with primary/secondary actions.
 - Social button group (Facebook, Apple) — visual demo of other login options.
 - Light/dark theming with next-themes and `light-mode`/`dark-mode` classes.
 - Architecture based on Next.js 15 App Router.
