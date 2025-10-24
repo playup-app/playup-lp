@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "@/styles/globals.css";
 import { cx } from "@/utils/cx";
 import { ClientProviders } from "@/providers/client-providers";
+import { Navbar } from "@/components/application/navbar/navbar";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -28,7 +29,10 @@ export default function RootLayout({
     return (
         <html lang="en" suppressHydrationWarning>
             <body className={cx(inter.variable, "bg-primary antialiased")}> 
-                <ClientProviders>{children}</ClientProviders>
+                <ClientProviders>
+                    <Navbar />
+                    {children}
+                </ClientProviders>
             </body>
         </html>
     );

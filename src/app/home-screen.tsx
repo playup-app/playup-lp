@@ -1,8 +1,7 @@
 "use client";
 
 import { SocialButton } from "@/components/base/buttons/social-button";
-import { ButtonUtility } from "@/components/base/buttons/button-utility";
-import { useSession, signIn, signOut } from "next-auth/react";
+import { useSession, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
  
@@ -12,7 +11,7 @@ export const SocialButtonGroupBrandDemo = () => {
             <SocialButton social="google" theme="brand" onClick={() => signIn("google") }>
                 Sign in with Google
             </SocialButton>
-            <SocialButton social="facebook" theme="brand">
+            <SocialButton social="facebook" theme="brand" onClick={() => signIn("facebook")}>
                 Sign in with Facebook
             </SocialButton>
             <SocialButton social="apple" theme="brand">
@@ -79,21 +78,6 @@ export const HomeScreen = () => {
                     <AppStoreButtonDefaultDemo />
                 </div>
 
-                {status !== "loading" && (
-                    <div className="mt-6 flex items-center gap-3">
-                        {session?.user ? (
-                            <>
-                                {session.user.image && (
-                                    <img src={session.user.image} alt="avatar" className="h-8 w-8 rounded-full" />
-                                )}
-                                <span className="text-sm text-secondary">Signed in as {session.user.name ?? "Google user"}</span>
-                                <ButtonUtility onClick={() => signOut()}>Sign out</ButtonUtility>
-                            </>
-                        ) : (
-                            <span className="text-sm text-tertiary">You are not signed in</span>
-                        )}
-                    </div>
-                )}
 
                 <div className="mt-6 flex items-center gap-3">
                     <SocialButtonGroupBrandDemo />
